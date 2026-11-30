@@ -42,9 +42,12 @@ npm run harvest -- --connect http://127.0.0.1:9222
 ```
 
 It drives that window: navigates to the order list, waits for the login that is
-already there, and fetches only what the cache lacks. VS Code's built-in browser
-is neither route — no console to paste the snippet into, and no debugging port to
-attach to.
+already there, and fetches only what the cache lacks.
+
+VS Code's own browser is no exception to route A: open the shop there, switch on
+its **Developer Tools** from the browser toolbar, and paste the snippet into that
+console — same session, no flags. Only `--connect` needs a real Chrome, because it
+dials a debugging port.
 
 Re-running any route is cheap: a page already in `output/` is never asked for
 twice.
