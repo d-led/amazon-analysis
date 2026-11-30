@@ -1,0 +1,13 @@
+The Amazon purchasing report — the whole store
+
+Packed {{date}}. This is not the report a reader opens; it is everything behind
+it, kept so the harvest need not be repeated.
+
+  raw/        the shop's pages, exactly as the browser rendered them
+  data/       orders and articles, parsed out of raw/
+  images/     every article picture, cached
+  report/     the site: open report/index.html
+  snapshots/  the archives themselves, never packed inside another
+
+This is your own purchase history and it carries a name and an address.
+Not for publishing.

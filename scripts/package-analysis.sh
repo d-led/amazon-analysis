@@ -34,30 +34,14 @@ case "$destination" in
 esac
 [ -e "$destination" ] && { echo "already there: $destination — move it or name another" >&2; exit 1; }
 
-note=$(mktemp -d)
-trap 'rm -rf "$note"' EXIT
-cat > "$note/README.txt" <<NOTE
-The Amazon purchasing report — the whole store
-
-Packed $(date +%Y-%m-%d). This is not the report a reader opens; it is
-everything behind it, kept so the harvest need not be repeated.
-
-  raw/       the shop's pages, exactly as the browser rendered them
-  data/      orders and articles, parsed out of raw/
-  images/    every article picture, cached
-  report/    the site: unpack it and open report/index.html
-
-output/snapshots/ is not inside: those are the archives themselves.
-
-This is your own purchase history and it carries a name and an address.
-Not for publishing.
-NOTE
+template=templates/analysis-note.txt
+[ -f "$template" ] || { echo "missing $template: the note that goes inside output/" >&2; exit 1; }
+sed "s/{{date}}/$(date +%Y-%m-%d)/" "$template" > "$output_of/README.txt"
 
 packed=$(cd "$(dirname "$output_of")" && pwd)
 cd "$packed"
 zip -r -q -X -y "$destination" "$(basename "$output_of")" \
   -n .jpg:.jpeg:.png:.webp:.gif:.pdf:.zip \
   -x "$(basename "$output_of")/snapshots/*" "$(basename "$output_of")/snapshots" '*.DS_Store'
-(cd "$note" && zip -q -X "$destination" README.txt)
 
 echo "packed $destination · $(du -h "$destination" | cut -f1)"

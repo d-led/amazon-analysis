@@ -47,6 +47,7 @@ is why the report can be rebuilt with no network and no browser.
 | `src/harvest.js` · `scripts/collector.js` · `scripts/capture-in-tab.js` | the two routes |
 | `src/build.js` | `data.js`, the site, the pictures, our documents |
 | `src/order-page.js` · `article-page.js` · `package.js` · `zip.js` | the documents and the archive |
+| `templates/analysis-note.txt` | the note `scripts/package-analysis.sh` writes into `output/`, so it travels inside the archive instead of beside it |
 | `site/engine.js` | what a filter means, what the tables and graphs aggregate — **shared by the page and the tests** |
 | `site/app.js` · `index.html` · `styles.css` | the page: draws, decides nothing |
 
