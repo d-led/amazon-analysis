@@ -66,6 +66,34 @@ is why the report can be rebuilt with no network and no browser.
 - Order summaries differ by era (net "Total Before VAT", giftwrap, free lines) —
   see `src/parse/amounts.js` and the money tests before touching prices.
 
+## Being a good guest
+
+- **Ask only for what is missing.** `src/raw.js` stores a page once and never
+  rewrites it; `src/cache.js` answers any page, picture or invoice already on
+  disk from disk. A re-run of a finished harvest fetches nothing.
+- **One request at a time, with a gap.** `POLITE` in `src/config.js` is 1.2 s
+  between pages and 150 ms between pictures; these are the requests a person
+  clicking through their own orders makes, at a person's pace.
+- **Honour the shop's own hint.** A `Retry-After` header — seconds or an HTTP
+  date — is waited out exactly, capped at a minute, for at most four attempts;
+  then the harvest stops and names the URL.
+- **Never remember a refusal as data.** A throttle page is not a year without
+  orders and not a year's last page: it is answered `429`, nothing is stored, and
+  the work stays owed.
+- **Never click the human check.** The *Weiter shoppen* gate is a person-present
+  test; a script that clicks it is not a person. The harvest stops instead.
+- **Remember what is gone.** A `404`/`410` page is kept with its body and never
+  asked for again; a picture `404` is not remembered, because it is not a
+  picture.
+- **Workers share reservations.** `src/work.js` hands each page to one worker,
+  so three tabs open three different pages, never the same one twice.
+
+Static data is treated the same way on the reader's side: search is a vendored
+MiniSearch (no CDN), the report makes no request at all once open, and `build.js`
+stamps `?v=<build time>` on its scripts and `data.js` so a rebuilt report is
+never served from a stale browser cache. `serve.js` adds `Cache-Control:
+no-store` for the same reason — it is a preview, not the report.
+
 ## Tests and fixtures
 
 ```bash

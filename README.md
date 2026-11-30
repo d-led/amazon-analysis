@@ -75,6 +75,11 @@ wants you to slow down. Nothing is stored and the work stays owed; wait, then ru
 the snippet again with a longer pause: `window.amazonCapture.start(1, 200, 3000)`.
 When it is the gate, do the click yourself — that is the check it makes.
 
+The pauses, the retries and the caching behind this are in
+[`docs/development.md`](docs/development.md#being-a-good-guest) — the short of
+it: one request at a time with a gap, nothing fetched twice, and the shop's own
+`Retry-After` obeyed.
+
 ## More
 
 [`docs/development.md`](docs/development.md) — how it is put together, and where
