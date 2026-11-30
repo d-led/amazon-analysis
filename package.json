@@ -2,6 +2,7 @@
   "name": "amazon-analysis",
   "version": "0.1.0",
   "private": true,
+  "license": "Unlicense",
   "type": "module",
   "description": "Turn an amazon.de order history into a static, searchable purchasing-report site.",
   "engines": {

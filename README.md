@@ -84,3 +84,7 @@ it: one request at a time with a gap, nothing fetched twice, and the shop's own
 
 [`docs/development.md`](docs/development.md) — how it is put together, and where
 to change what.
+
+## License
+
+The Unlicense: public domain, no conditions. See [LICENSE](LICENSE).
