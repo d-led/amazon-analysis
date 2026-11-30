@@ -1,0 +1,604 @@
+:root {
+  --bg: #f5f6fb;
+  --surface: #ffffff;
+  --ink: #151824;
+  --muted: #646b7d;
+  --line: #e3e6ef;
+  --accent: #4f46e5;
+  --accent-soft: #ecebfe;
+  --bar: #6366f1;
+  --bar-2: #8b5cf6;
+  --good: #0f9f6e;
+  --shadow: 0 1px 2px rgba(21, 24, 36, 0.06), 0 8px 24px -18px rgba(21, 24, 36, 0.35);
+  --radius: 12px;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #0e1017;
+    --surface: #161923;
+    --ink: #e8eaf2;
+    --muted: #98a0b3;
+    --line: #252a38;
+    --accent: #9ba2ff;
+    --accent-soft: #1e2140;
+    --bar: #7f86f8;
+    --bar-2: #b197fa;
+    --good: #4ade9b;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 30px -22px rgba(0, 0, 0, 0.9);
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #0e1017;
+  --surface: #161923;
+  --ink: #e8eaf2;
+  --muted: #98a0b3;
+  --line: #252a38;
+  --accent: #9ba2ff;
+  --accent-soft: #1e2140;
+  --bar: #7f86f8;
+  --bar-2: #b197fa;
+  --good: #4ade9b;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 30px -22px rgba(0, 0, 0, 0.9);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0 clamp(12px, 3vw, 40px) 60px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2 { margin: 0; font-weight: 650; letter-spacing: -0.01em; }
+h1 { font-size: 22px; }
+h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+code { font-family: var(--mono); font-size: 0.92em; }
+
+/* ---- top bar ---- */
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 0 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.meta { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+#q {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 10px 14px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  outline-offset: 2px;
+}
+#q:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 4px var(--accent-soft); }
+
+button.ghost {
+  font: inherit;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+button.ghost:hover { color: var(--ink); border-color: var(--accent); }
+
+.modes {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--surface);
+  flex: 0 0 auto;
+}
+
+.mode {
+  font: inherit;
+  font-size: 12px;
+  padding: 7px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.mode + .mode { border-left: 1px solid var(--line); }
+.mode:hover { color: var(--ink); }
+.mode[aria-pressed='true'] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.panel h2 .modes { display: inline-flex; margin-left: 12px; vertical-align: 1px; }
+.panel h2 .modes .mode { font-size: 11px; padding: 3px 9px; }
+
+/* ---- quick filters ---- */
+
+.chips { display: flex; flex-direction: column; gap: 8px; padding: 14px 0 0; }
+
+.section-title {
+  margin: 24px 0 0;
+  font-size: 12px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chip-row > .row-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-right: 6px;
+  min-width: 58px;
+}
+
+.chip {
+  font: inherit;
+  font-size: 13px;
+  padding: 5px 11px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.chip:hover { border-color: var(--accent); }
+
+/* A chip the rest of the filter leaves nothing under: still there, and clearly
+ * not worth a click. */
+.chip.empty {
+  color: var(--muted);
+  background: transparent;
+  border-style: dashed;
+  cursor: default;
+}
+.chip.empty:hover { border-color: var(--line); }
+.chip.empty .count { opacity: 0.6; }
+
+.chip[aria-pressed='true'] {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.chip .count { color: var(--muted); font-size: 11px; margin-left: 6px; }
+.chip[aria-pressed='true'] .count { color: var(--accent); }
+
+.active-filters { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 0 0; min-height: 8px; }
+.active-filters:empty { padding: 0; }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 4px 6px 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid transparent;
+}
+.pill button {
+  all: unset;
+  cursor: pointer;
+  padding: 0 4px;
+  font-size: 14px;
+  line-height: 1;
+}
+.pill button:hover { color: var(--ink); }
+
+/* ---- kpis ---- */
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  padding: 18px 0;
+}
+
+.kpis.filtered { padding: 12px 0 0; }
+.kpis.filtered .kpi {
+  padding: 8px 12px;
+  border-left: 3px solid var(--accent);
+}
+.kpis.filtered .kpi .value { font-size: 17px; }
+.kpis.filtered .kpi .label { font-size: 11px; }
+
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  box-shadow: var(--shadow);
+}
+.kpi .value { font-size: 22px; font-weight: 650; letter-spacing: -0.02em; }
+.kpi .label { font-size: 12px; color: var(--muted); }
+.kpi .note { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* ---- panels ---- */
+
+.panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 14px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px 16px;
+  min-width: 0;
+  box-shadow: var(--shadow);
+}
+.panel.wide { grid-column: 1 / -1; }
+.panel > h2 { margin-bottom: 12px; }
+.panel .hint, .hint { font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--muted); }
+
+/* ---- bars ---- */
+
+.bars { display: flex; flex-direction: column; gap: 4px; }
+
+.bar-row {
+  display: grid;
+  grid-template-columns: minmax(70px, 34%) 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 2px 0;
+  font-size: 13px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.bar-row:hover { background: var(--accent-soft); }
+.bar-row .key { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-row .amount { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 12px; }
+.bar-track { background: var(--line); border-radius: 4px; height: 12px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--bar); border-radius: 4px; }
+.bar-row[aria-pressed='true'] .bar-fill { background: var(--accent); }
+.bar-row[aria-pressed='true'] .key { font-weight: 650; }
+
+/* ---- month chart ---- */
+
+.chart {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+.chart-y {
+  height: 130px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-size: 10px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.chart-plot { position: relative; overflow-x: auto; overflow-y: hidden; padding-bottom: 42px; }
+
+.chart-grid {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 130px;
+  border-bottom: 1px solid var(--line);
+  background-image: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px 65px);
+  pointer-events: none;
+}
+
+.chart-cols {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 130px;
+  /* As wide as its columns, so the plot scrolls instead of squeezing them. */
+  min-width: max-content;
+}
+
+.chart-cell {
+  flex: 0 0 26px;
+  height: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.chart-bar {
+  width: 100%;
+  display: flex;
+  flex-direction: column-reverse;
+  border-radius: 3px 3px 0 0;
+  overflow: hidden;
+}
+
+.chart-cell--empty { cursor: default; }
+.chart-cell--empty .chart-label { opacity: 0.6; }
+.bar-articles { background: var(--bar); }
+.bar-shipping { background: var(--bar-2); }
+.chart-cell:hover .bar-articles,
+.chart-cell[aria-pressed='true'] .bar-articles { background: var(--accent); }
+
+/* The labels hang below the plot so a bar's top still lines up with its axis. */
+.chart-label {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+  right: 0;
+  height: 38px;
+  line-height: 1;
+  font-size: 9px;
+  color: var(--muted);
+  white-space: nowrap;
+  /* A year or a month is four or five characters in a narrow column: written
+     upwards it always fits, and every column can then carry its own label. */
+  writing-mode: vertical-rl;
+}
+.chart-cell--month { flex: 0 0 18px; }
+.chart-cell[aria-pressed='true'] .chart-label { color: var(--accent); font-weight: 600; }
+
+.legend {
+  display: flex;
+  gap: 14px;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.swatch.articles { background: var(--bar); }
+.swatch.shipping { background: var(--bar-2); }
+
+/* ---- tables ---- */
+
+/* A wide table scrolls inside its panel instead of sliding out from under it. */
+.scroll-x { overflow-x: auto; overscroll-behavior-x: contain; }
+.scroll-x > table { min-width: 640px; }
+
+.table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.table th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.table td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.table td.num, .table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.table tr.clickable { cursor: pointer; }
+.table tr.clickable:hover td { background: var(--accent-soft); }
+.table tr[aria-pressed='true'] td { background: var(--accent-soft); }
+.table .sub { color: var(--muted); font-size: 11px; }
+.table .nowrap { white-space: nowrap; }
+.table a { color: inherit; text-decoration: underline dotted; text-underline-offset: 2px; }
+.table a:hover { color: var(--accent); }
+
+/* A header a reader can click: it says which column sorts the table, and
+ * which way, without turning the header into a button-shaped thing. */
+.table th.sortable { padding: 0; }
+.table th.sortable .sort {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  background: none;
+  border: 0;
+  padding: 6px 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.table th.num.sortable .sort { flex-direction: row-reverse; }
+.table th.sortable .sort:hover { color: var(--accent); }
+.table th.sortable .sort.on { color: var(--accent); }
+.table th.sortable .sort:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
+.table .sort-arrow { font-size: 10px; line-height: 1; }
+
+/* The date and the order number are the spine of a row: they keep one line, and
+ * the article text takes whatever room is left — so one very long Amazon title
+ * cannot squeeze the columns beside it into two lines. Widths are shares of the
+ * table, not pixels, so the columns keep their proportions at any window size. */
+.results-table { table-layout: fixed; min-width: 900px; }
+.results-table td { overflow-wrap: anywhere; }
+.results-table th { overflow: hidden; white-space: nowrap; }
+/* The order number itself never breaks; the chips beside it may drop to a
+ * second line, the way a pill should. */
+.results-table .order-links { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; }
+.results-table .order-links > a:first-child,
+.results-table .order-no { white-space: nowrap; }
+.results-table.items th:nth-child(1) { width: 12%; }
+.results-table.items th:nth-child(2) { width: auto; }
+.results-table.items th:nth-child(3) { width: 13%; }
+.results-table.items th:nth-child(4) { width: 19%; }
+.results-table.items th:nth-child(5) { width: 7%; }
+.results-table.items th:nth-child(6) { width: 10%; }
+.results-table.items th:nth-child(7) { width: 9%; }
+.results-table.items th:nth-child(8) { width: 9%; }
+.results-table.orders th:nth-child(6) { width: 9%; }
+.results-table.orders th:nth-child(1) { width: 12%; }
+.results-table.orders th:nth-child(2) { width: 20%; }
+.results-table.orders th:nth-child(3) { width: auto; }
+.results-table.orders th:nth-child(4) { width: 7%; }
+.results-table.orders th:nth-child(5) { width: 9%; }
+
+/* The two tables below say the same numbers, so they keep the same rhythm. */
+#by-product { table-layout: fixed; }
+#by-product th { overflow: hidden; white-space: nowrap; }
+#by-product th:nth-child(1) { width: auto; }
+#by-product th:nth-child(2) { width: 12%; }
+#by-product th:nth-child(3) { width: 9%; }
+#by-product th:nth-child(4) { width: 10%; }
+#by-product th:nth-child(5) { width: 9%; }
+#by-product th:nth-child(6) { width: 10%; }
+#by-product th:nth-child(7) { width: 11%; }
+
+/* Eight columns do not fit a narrow window: that table scrolls sideways rather
+ * than squeezing every column down to two words a line. */
+.results-table:has(th:nth-child(8)) { min-width: 860px; }
+#by-product:has(th:nth-child(7)) { min-width: 780px; }
+
+#periods { table-layout: fixed; }
+#periods th { overflow: hidden; white-space: nowrap; }
+#periods th:nth-child(1) { width: 17%; }
+#periods th:nth-child(2) { width: 12%; }
+#periods th:nth-child(3) { width: 12%; }
+#periods th:nth-child(4) { width: 14%; }
+#periods th:nth-child(5) { width: auto; }
+
+
+/* The period beside the statuses reads as one more chip, with a small arrow. */
+.chip.period {
+  appearance: none;
+  padding-right: 26px;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 15px) 52%, calc(100% - 10px) 52%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+.chip.period:hover { border-color: var(--accent); }
+
+/* A quiet sentence beside the statuses: what the report cannot say, said once. */
+.chip-row .row-note { font-size: 11px; color: var(--muted); align-self: center; }
+
+
+
+.order-links { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.table a.offline-link {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--muted);
+}
+.table a.offline-link:hover { color: var(--accent); border-color: var(--accent); }
+
+/* ---- results ---- */
+
+.results { padding-bottom: 10px; }
+
+.results-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-bottom: 10px;
+}
+
+.results-head .hint { flex: 1 1 auto; }
+
+.results-table td { vertical-align: middle; }
+.results-table tr.clickable:hover td { background: var(--accent-soft); }
+
+.pager { display: flex; align-items: center; gap: 8px; }
+.pager-info { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pager button[disabled] { opacity: 0.4; cursor: default; }
+.pager button[disabled]:hover { color: var(--muted); border-color: var(--line); }
+
+/* The article names read as one line of text; the handle sits at its start. */
+.summary-line { display: block; }
+
+/* The handle that opens an order: a small quiet square beside the first article
+ * name, and a chevron that turns to point at what it did. */
+/* Floated, so the article names read around it: the handle sits beside the first
+ * line of a wrapped title instead of pushing that line down. */
+/* Two columns: the handle, then the article names — so every wrapped line starts
+ * at the same place instead of running back under the icon. */
+.summary-line { display: grid; grid-template-columns: 24px 1fr; column-gap: 9px; align-items: start; }
+.summary-text { line-height: 1.5; }
+
+.summary-line .expand {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 120ms, background 120ms, color 120ms;
+}
+.summary-line .expand:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.summary-line .expand:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.summary-line .expand .chevron {
+  width: 6px;
+  height: 6px;
+  margin-left: -2px;
+  border-right: 1.8px solid currentColor;
+  border-bottom: 1.8px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 140ms ease-out;
+}
+.summary-line .expand[aria-expanded='true'] .chevron { transform: rotate(45deg); margin-left: 0; margin-top: -2px; }
+
+.order-items { margin: 8px 0 4px; padding: 0; list-style: none; display: grid; gap: 6px; }
+.order-items li {
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 4px 0;
+  border-top: 1px dashed var(--line);
+}
+.order-items li.not-in-filter { opacity: 0.45; }
+.order-items li.not-in-filter .off { color: var(--muted); font-size: 11px; }
+.order-items img { width: 42px; height: 42px; object-fit: contain; background: var(--bg); border-radius: 6px; }
+.order-items .name { font-weight: 550; }
+.order-items .path { color: var(--muted); font-size: 11px; }
+.order-items .price { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.empty { color: var(--muted); font-size: 13px; padding: 10px 2px; }
+
+.foot { margin-top: 28px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); padding-top: 14px; }
+.foot p { margin: 4px 0; }
+
+@media (max-width: 640px) {
+  .bar-row { grid-template-columns: minmax(60px, 40%) 1fr auto; }
+  .panel { padding: 12px; }
+}

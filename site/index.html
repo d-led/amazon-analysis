@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amazon purchasing report</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>Purchasing report</h1>
+    <p class="meta" id="dataset-meta"></p>
+  </div>
+  <div class="search">
+    <input id="q" type="search" autocomplete="off" spellcheck="false"
+           placeholder="Search articles, brands, categories, order no… &quot;exact&quot; is exact"
+           aria-label="Search"
+           title="Words are matched by their beginning, and a typo is forgiven. Put a word or a phrase in double quotes to ask for it exactly: &quot;bass&quot; is not Bassgitarre.">
+    <div class="modes" role="group" aria-label="How the words of the query combine">
+      <button type="button" id="mode-all" class="mode" aria-pressed="true"
+              title="Every word must match">all words</button>
+      <button type="button" id="mode-any" class="mode" aria-pressed="false"
+              title="Any word may match">any word</button>
+    </div>
+    <button type="button" id="reset" class="ghost" title="Clear every filter">Clear</button>
+    <button type="button" id="theme" class="ghost" title="Switch light or dark">◐</button>
+  </div>
+</header>
+
+<section class="active-filters" id="active" aria-live="polite"></section>
+
+<section class="kpis filtered" id="kpis-filtered" aria-label="The same numbers for the current filter"></section>
+
+<section class="panel wide results" aria-label="What the filter found">
+  <div class="results-head">
+    <div class="modes" role="group" aria-label="Show the results by">
+      <button type="button" id="view-items" class="mode" aria-pressed="true" title="One row per article bought">per item</button>
+      <button type="button" id="view-orders" class="mode" aria-pressed="false" title="One row per order">per order</button>
+    </div>
+    <span class="hint" id="results-count"></span>
+    <div class="pager" id="pager"></div>
+  </div>
+  <div class="scroll-x"><table class="table results-table" id="results"></table></div>
+</section>
+
+<section class="chips" id="chips" aria-label="Quick filters"></section>
+
+<h2 class="section-title">The whole harvest <span class="hint">the baseline the numbers above are measured against</span></h2>
+<section class="kpis" id="kpis" aria-label="The whole harvest"></section>
+
+<main class="panels">
+  <section class="panel wide">
+    <h2>Spend by year <span class="hint">articles + shipping, returns not deducted · click a year to narrow the report</span></h2>
+    <div class="legend">
+      <span><i class="swatch articles"></i>articles</span>
+      <span><i class="swatch shipping"></i>shipping</span>
+    </div>
+    <div class="chart" id="by-year"></div>
+  </section>
+  <section class="panel wide">
+    <h2>Spend by month <span class="hint">every month of what is shown, returns not deducted · click a month to narrow the report</span></h2>
+    <div class="chart" id="by-month"></div>
+  </section>
+  <section class="panel">
+    <h2>Top categories</h2>
+    <div class="bars" id="by-category"></div>
+  </section>
+  <section class="panel">
+    <h2>Top brands</h2>
+    <div class="bars" id="by-brand"></div>
+  </section>
+  <section class="panel wide">
+    <h2>Top articles
+      <span class="modes" role="group" aria-label="Rank the articles by">
+        <button type="button" id="rank-spend" class="mode" aria-pressed="true"
+                title="What an article cost in total">by spend</button>
+        <button type="button" id="rank-piece" class="mode" aria-pressed="false"
+                title="What one piece cost">by piece price</button>
+      </span>
+    </h2>
+    <div class="scroll-x"><table class="table" id="by-product"></table></div>
+  </section>
+  <section class="panel wide">
+    <h2>Periods <span class="hint">click a row to narrow the report to it</span></h2>
+    <div class="scroll-x"><table class="table" id="periods"></table></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>
+    Harvested from your own order history at <code>amazon.de</code>; every page is kept
+    verbatim under <code>output/raw/</code> and nothing here leaves this machine.
+  </p>
+  <p id="foot-meta"></p>
+</footer>
+
+<script src="minisearch.js"></script>
+<script src="engine.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

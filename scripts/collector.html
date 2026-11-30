@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amazon order inbox</title>
+<style>
+  :root { color-scheme: light dark; --bg: #fff; --ink: #1b1e27; --muted: #6b7280; --line: #e3e6ef; --accent: #4f46e5; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #14161c; --ink: #e7e9f0; --muted: #9aa2b1; --line: #2a2f3a; --accent: #8b8cf7; }
+  }
+  body { margin: 0 auto; padding: 40px 22px 80px; max-width: 46rem; background: var(--bg); color: var(--ink);
+         font: 15px/1.6 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  h1 { font-size: 1.5rem; margin: 0 0 .4rem; }
+  h2 { font-size: 1rem; margin: 2rem 0 .5rem; }
+  p { margin: .6rem 0; }
+  .muted { color: var(--muted); }
+  code { background: rgba(127,127,127,.14); padding: .12rem .35rem; border-radius: .3rem;
+         font: .88em ui-monospace, SFMono-Regular, Menlo, monospace; }
+  pre { background: rgba(127,127,127,.12); padding: .8rem 1rem; border-radius: .5rem; overflow: auto;
+        font: .82em/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; max-height: 24rem; }
+  ol { padding-left: 1.2rem; }
+  li { margin: .4rem 0; }
+  #status { border: 1px solid var(--line); border-radius: .6rem; padding: .8rem 1rem; font-variant-numeric: tabular-nums; }
+  .counts { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
+  .counts b { font-weight: 650; }
+</style>
+</head>
+<body>
+<h1>Amazon order inbox</h1>
+<p class="muted">This page is only a place to copy the snippet from. Nothing leaves your machine:
+   the pages go to this local server, and the report is built here.</p>
+
+<ol>
+  <li>Open <b>Your Orders</b> at amazon.de in a tab and stay logged in.</li>
+  <li>Open the developer console there (<code>⌥⌘J</code> / <code>Ctrl+Shift+J</code>).</li>
+  <li>Copy the snippet below, paste it into that console, press return.</li>
+  <li>Leave the tab open — it fetches one page at a time and stops when the history is complete.
+      Pasting it again later continues where it stopped.</li>
+</ol>
+
+<p><button type="button" id="copy">Copy the snippet</button></p>
+<pre id="snippet">loading…</pre>
+
+<h2>What the inbox holds</h2>
+<div id="status" class="counts">loading…</div>
+
+<script>
+async function refresh() {
+  const response = await fetch('/status');
+  const state = await response.json();
+  const pending = state.pending;
+  document.getElementById('status').innerHTML = [
+    '<span><b>' + pending.orders + '</b> orders known</span>',
+    '<span><b>' + pending.entry + '</b> order pages to fetch</span>',
+    '<span><b>' + pending.invoice + '</b> invoices to fetch</span>',
+    '<span><b>' + pending.articles + '</b> articles known</span>',
+    '<span><b>' + pending.product + '</b> article pages to fetch</span>',
+    '<span><b>' + pending.list + '</b> list pages to fetch</span>',
+  ].join('');
+}
+document.getElementById('copy').addEventListener('click', async function () {
+  const text = await (await fetch('/capture.js')).text();
+  await navigator.clipboard.writeText(text);
+  this.textContent = 'Copied — paste it in the amazon.de console';
+});
+fetch('/capture.js').then((r) => r.text()).then((text) => {
+  document.getElementById('snippet').textContent = text;
+});
+refresh();
+setInterval(refresh, 5000);
+</script>
+</body>
+</html>

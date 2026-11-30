@@ -1,0 +1,8 @@
+# Harvested data, generated datasets and the built report:
+# everything under output/ is personal purchase history and must never be committed.
+output/
+
+node_modules/
+.chrome-profile/
+*.log
+.DS_Store

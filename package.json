@@ -1,0 +1,25 @@
+{
+  "name": "amazon-analysis",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Turn an amazon.de order history into a static, searchable purchasing-report site.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "collect": "node scripts/collector.js",
+    "ingest": "node src/cli.js ingest",
+    "build": "node src/cli.js build",
+    "verify": "node src/cli.js verify",
+    "report": "node src/cli.js report",
+    "status": "node src/cli.js status",
+    "package": "node src/cli.js package",
+    "harvest": "node src/cli.js harvest",
+    "serve": "node scripts/serve.js output/report 8080",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "jsdom": "^26.0.0"
+  }
+}
