@@ -33,6 +33,19 @@ npm run harvest                        # waits for your login, 2FA included
 npm run harvest -- --connect http://127.0.0.1:9222   # reuse a Chromium you have
 ```
 
+Against a browser you already have open, using the session that is already in it:
+
+```bash
+# quit Chrome first, then start it listening
+/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome --remote-debugging-port=9222
+npm run harvest -- --connect http://127.0.0.1:9222
+```
+
+It drives that window: navigates to the order list, waits for the login that is
+already there, and fetches only what the cache lacks. VS Code's built-in browser
+is neither route — no console to paste the snippet into, and no debugging port to
+attach to.
+
 Re-running any route is cheap: a page already in `output/` is never asked for
 twice.
 
