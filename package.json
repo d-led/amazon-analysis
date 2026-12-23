@@ -21,6 +21,6 @@
     "test": "node --test test/"
   },
   "dependencies": {
-    "jsdom": "^26.0.0"
+    "jsdom": "^31.3.0"
   }
 }
